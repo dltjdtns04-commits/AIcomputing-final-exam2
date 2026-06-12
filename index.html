@@ -1,0 +1,1229 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>잊지마, 우리 🌿</title>
+    <!-- Tailwind CSS 로드 -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- 귀여우면서도 정갈하고 가독성 높은 구글 고운돋움 & Noto Sans 한글 폰트 로드 -->
+    <link href="https://fonts.googleapis.com/css2?family=Gowun+Dodum&family=Noto+Sans+KR:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome 아이콘 로드 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Gowun Dodum', 'Noto Sans KR', sans-serif;
+            background-color: #f4f9f4; /* 아주 연한 파스텔 민트빛 감도는 화이트 배경 */
+        }
+        /* 스크롤바 디자인 귀엽고 동글동글하게 커스텀 */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eef5ee;
+            border-radius: 10px;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #a3d9a5;
+            border-radius: 10px;
+            border: 2px solid #eef5ee;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #82c484;
+        }
+        /* 부드러운 푸딩처럼 튕기는 귀여운 애니메이션 효과 */
+        .hover-bounce:hover {
+            transform: scale(1.03) translateY(-2px);
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .custom-bubble {
+            box-shadow: 0 8px 24px -4px rgba(46, 125, 50, 0.12);
+        }
+        @keyframes float-gentle {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-4px) rotate(1.5deg); }
+        }
+        .animate-float {
+            animation: float-gentle 4s ease-in-out infinite;
+        }
+    </style>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f0fdf4',   /* 아주 연한 파스텔 그린 */
+                            100: '#dcfce7',  /* 부드러운 사과빛 연두 */
+                            200: '#bbf7d0',
+                            500: '#2d9f62',  /* 메인 따뜻한 네이처 그린 */
+                            600: '#1e824c',  /* 조금 더 진한 숲속 그린 */
+                            700: '#145c34',  /* 묵직하고 깔끔한 포레스트 그린 */
+                        },
+                        accent: {
+                            50: '#fffbeb',   /* 따뜻한 노란빛 */
+                            100: '#fef3c7',
+                            500: '#f5b041',  /* 도토리 주황색 */
+                            600: '#e59866',
+                        },
+                        coral: {
+                            50: '#fff1f2',
+                            100: '#ffe4e6',
+                            500: '#f1948a',  /* 부드러운 딸기우유 핑크 */
+                            600: '#ec7063',
+                        }
+                    },
+                    borderRadius: {
+                        '3xl': '1.5rem',
+                        '4xl': '2rem',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="min-h-screen flex flex-col antialiased text-slate-800">
+
+    <!-- 글로벌 상단 바 (새싹 감성의 자연주의 헤더) -->
+    <header class="bg-white/80 backdrop-blur-md border-b border-emerald-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-18 flex items-center justify-between py-3">
+            <div class="flex items-center space-x-3">
+                <div class="w-11 h-11 bg-gradient-to-tr from-primary-500 to-green-400 rounded-2xl flex items-center justify-center text-white shadow-md shadow-emerald-200/50 hover:rotate-12 transition">
+                    <i class="fa-solid fa-leaf text-xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold bg-gradient-to-r from-primary-700 to-primary-500 bg-clip-text text-transparent flex items-center gap-1">
+                        잊지마, 우리 <span class="text-xs">🌿</span>
+                    </h1>
+                    <p class="text-[11px] text-primary-600 font-semibold tracking-wide">아기자기 스마트 인맥 케어 파트너</p>
+                </div>
+            </div>
+            <div class="flex items-center space-x-2">
+                <span id="current-date-badge" class="hidden sm:inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary-50 text-primary-700 border border-primary-100 shadow-sm">
+                    <i class="fa-regular fa-clock mr-1.5 text-primary-500 animate-pulse"></i>
+                    오늘: <span id="header-today-str">2026-06-12</span>
+                </span>
+                <span class="inline-flex items-center px-3.5 py-1.5 rounded-full text-xs font-bold bg-accent-100 text-amber-800 border border-amber-200 animate-bounce">
+                    <i class="fa-solid fa-wand-magic-sparkles mr-1 text-yellow-500"></i> AI 안부 추천 ON
+                </span>
+            </div>
+        </div>
+    </header>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        
+        <!-- 귀여운 웰컴 일러스트 배너 & 대시보드 통계 카드 -->
+        <section class="grid grid-cols-1 lg:grid-cols-12 gap-5 mb-8">
+            <!-- 좌측 웰컴 배너 (초록 숲 속 가든 느낌의 일러스트 그래픽 카드) -->
+            <div class="lg:col-span-4 bg-gradient-to-br from-primary-600 via-primary-500 to-green-400 rounded-3xl p-6 text-white shadow-md relative overflow-hidden flex flex-col justify-between min-h-[170px] custom-bubble">
+                <div class="absolute -right-6 -bottom-6 opacity-15 text-white pointer-events-none">
+                    <i class="fa-solid fa-tree text-9xl"></i>
+                </div>
+                <div class="absolute right-4 top-4 animate-float">
+                    <!-- 귀여운 새싹 식물 가상 이미지 아이콘/SVG -->
+                    <svg class="w-14 h-14 text-white/20" fill="currentColor" viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 14h-2v-6h2v6zm0-8h-2V6h2v2z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h3 class="text-lg font-bold">반가워요, 내 손안의 정원사! 🌱</h3>
+                    <p class="text-xs text-primary-100 mt-1.5 leading-relaxed">소중한 관계가 시들지 않게 매일 따스한 안부의 물을 주며 소통을 가꿔보세요.</p>
+                </div>
+                <div class="pt-4 border-t border-white/20 flex items-center justify-between">
+                    <span class="text-xs font-medium text-emerald-50">AI창의컴퓨팅 기말과제</span>
+                    <span class="text-[10px] bg-white/20 px-2 py-0.5 rounded-full font-bold">A+ 가이드 탑재</span>
+                </div>
+            </div>
+
+            <!-- 대시보드 요약 지표 카드 3종 -->
+            <div class="lg:col-span-8 grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-white rounded-3xl p-5 border border-primary-100 shadow-sm flex items-center space-x-4 hover-bounce custom-bubble">
+                    <div class="w-12 h-12 rounded-2xl bg-primary-50 flex items-center justify-center text-primary-600">
+                        <i class="fa-solid fa-users-viewfinder text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">나의 소중한 식구들</p>
+                        <h3 id="stat-total" class="text-2xl font-bold text-primary-700 mt-0.5">0명</h3>
+                    </div>
+                </div>
+                
+                <div class="bg-white rounded-3xl p-5 border border-coral-100 shadow-sm flex items-center space-x-4 hover-bounce custom-bubble">
+                    <div class="w-12 h-12 rounded-2xl bg-coral-50 flex items-center justify-center text-coral-500">
+                        <i class="fa-solid fa-droplet-slash text-2xl animate-bounce"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">물주기 시급 (연락 필요)</p>
+                        <h3 id="stat-needed" class="text-2xl font-bold text-coral-600 mt-0.5">0명</h3>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-3xl p-5 border border-amber-100 shadow-sm flex items-center space-x-4 hover-bounce custom-bubble">
+                    <div class="w-12 h-12 rounded-2xl bg-amber-50 flex items-center justify-center text-amber-500">
+                        <i class="fa-solid fa-calendar-heart text-2xl"></i>
+                    </div>
+                    <div>
+                        <p class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">다가오는 임박 약속</p>
+                        <h3 id="stat-appointments" class="text-2xl font-bold text-amber-600 mt-0.5">0건</h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- [약속기반알림알고리즘] 약속 임박자 전용 상단 팝업 배너 -->
+        <div id="appointment-alert-section" class="hidden mb-8 bg-gradient-to-r from-amber-50 to-orange-50/40 rounded-3xl p-5 border-2 border-dashed border-amber-200 custom-bubble relative">
+            <div class="flex items-center space-x-2.5 mb-2">
+                <div class="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                    <i class="fa-solid fa-bell text-sm animate-swing"></i>
+                </div>
+                <h4 class="text-sm font-bold text-amber-900 flex items-center">
+                    약속기반 알림 알고리즘 발효! ⏰ (1~3일 전 사전 알림)
+                </h4>
+            </div>
+            <p class="text-xs text-amber-700/90 mb-4 pl-1">
+                달력에 등록하신 오프라인 미팅 약속이 목전으로 다가왔어요! 상대방 정보를 미리 확인한 뒤, 어색하지 않게 사전 선톡을 먼저 전해보세요.
+            </p>
+            <div id="appointment-alert-list" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+                <!-- 동적으로 다가오는 약속 알림 인물이 주입됩니다 -->
+            </div>
+        </div>
+
+        <!-- 2단 본문 영역 (등록/수정 폼 vs 인맥 리스트) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+            
+            <!-- 1. 좌측 관계 카드 등록 폼 -->
+            <div class="lg:col-span-4">
+                <div class="bg-white rounded-3xl p-6 border border-primary-100 shadow-sm custom-bubble">
+                    <div class="flex items-center justify-between pb-4 mb-4 border-b border-primary-50">
+                        <h2 id="form-title" class="text-base font-bold text-primary-700 flex items-center">
+                            <i class="fa-solid fa-seedling text-primary-500 mr-2 text-lg"></i>새로운 인연 씨앗 심기
+                        </h2>
+                        <button id="cancel-edit-btn" class="hidden text-xs text-coral-500 hover:underline font-bold transition">
+                            <i class="fa-solid fa-rotate-left mr-1"></i>수정 취소
+                        </button>
+                    </div>
+
+                    <!-- 입력 폼 -->
+                    <form id="relation-form" class="space-y-4" onsubmit="event.preventDefault(); handleFormSubmit();">
+                        <input type="hidden" id="edit-id" value="">
+                        
+                        <!-- 이름 -->
+                        <div>
+                            <label class="block text-xs font-bold text-primary-600 mb-1.5" for="input-name">🍀 소중한 사람 이름 <span class="text-coral-500">*</span></label>
+                            <input type="text" id="input-name" required placeholder="예: 엄마, 민지, 김태호 선배" 
+                                class="w-full px-4 py-3 rounded-2xl border border-primary-100 bg-primary-50/20 focus:ring-4 focus:ring-primary-500/10 focus:border-primary-500 outline-none transition text-sm">
+                        </div>
+
+                        <!-- 관계 카테고리 -->
+                        <div>
+                            <label class="block text-xs font-bold text-primary-600 mb-1.5">🤝 관계 유형 설정 <span class="text-coral-500">*</span></label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition text-slate-600" id="label-rel-friend">
+                                    <input type="radio" name="input-relation" value="친구" class="hidden" checked onclick="selectRelationType('친구')">
+                                    <span class="text-xs font-bold">친구 🧸</span>
+                                </label>
+                                <label class="cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition" id="label-rel-family">
+                                    <input type="radio" name="input-relation" value="가족" class="hidden" onclick="selectRelationType('가족')">
+                                    <span class="text-xs font-bold">가족 🏡</span>
+                                </label>
+                                <label class="cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition" id="label-rel-work">
+                                    <input type="radio" name="input-relation" value="동료/지인" class="hidden" onclick="selectRelationType('동료/지인')">
+                                    <span class="text-xs font-bold">동료/지인 💼</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 친밀도 (메시지 추천 알고리즘 2단계 필수 인자) -->
+                        <div>
+                            <label class="block text-xs font-bold text-primary-600 mb-1.5">❤️ 현재 친밀도 레벨 <span class="text-coral-500">*</span></label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition" id="label-intimacy-high">
+                                    <input type="radio" name="input-intimacy" value="높음" class="hidden" checked onclick="selectIntimacy('높음')">
+                                    <span class="text-xs font-bold">매우 가깝움 🔥</span>
+                                </label>
+                                <label class="cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition" id="label-intimacy-medium">
+                                    <input type="radio" name="input-intimacy" value="보통" class="hidden" onclick="selectIntimacy('보통')">
+                                    <span class="text-xs font-bold">일반 관계 👥</span>
+                                </label>
+                                <label class="cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition" id="label-intimacy-low">
+                                    <input type="radio" name="input-intimacy" value="낮음" class="hidden" onclick="selectIntimacy('낮음')">
+                                    <span class="text-xs font-bold">조금 어색 🥛</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- 연락 권장 주기 설정 -->
+                        <div>
+                            <label class="block text-xs font-bold text-primary-600 mb-1.5" for="input-cycle">📅 연락 권장 주기 (일 단위) <span class="text-coral-500">*</span></label>
+                            <div class="relative flex items-center">
+                                <input type="number" id="input-cycle" required min="1" max="365" placeholder="예: 14" 
+                                    class="w-full pl-4 pr-16 py-3 rounded-2xl border border-primary-100 bg-primary-50/20 focus:ring-4 focus:ring-primary-500/10 focus:border-primary-500 outline-none transition text-sm">
+                                <span class="absolute right-4 text-xs text-primary-600 font-bold">일 마다</span>
+                            </div>
+                            <p class="text-[10px] text-primary-600/75 mt-1">이 주기보다 연락 경과일이 커지면 자동으로 '연락 필요' 경보가 발생합니다.</p>
+                        </div>
+
+                        <!-- 마지막 연락 날짜 -->
+                        <div>
+                            <label class="block text-xs font-bold text-primary-600 mb-1.5" for="input-last-date">🗓️ 마지막으로 연락한 날 <span class="text-coral-500">*</span></label>
+                            <input type="date" id="input-last-date" required
+                                class="w-full px-4 py-3 rounded-2xl border border-primary-100 bg-primary-50/20 focus:ring-4 focus:ring-primary-500/10 focus:border-primary-500 outline-none transition text-sm text-slate-700">
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-[10px] text-slate-400">마지막 통화, 카톡, 혹은 만난 일자</span>
+                                <button type="button" onclick="setLastDateToToday()" class="text-[10px] text-primary-600 font-bold hover:underline">오늘로 셋팅</button>
+                            </div>
+                        </div>
+
+                        <!-- [약속기반알림알고리즘 1단계] 다음 만남 캘린더 약속일 입력 -->
+                        <div>
+                            <label class="block text-xs font-bold text-primary-600 mb-1.5" for="input-appointment">📌 다가올 오프라인 약속 일정 (선택)</label>
+                            <input type="date" id="input-appointment"
+                                class="w-full px-4 py-3 rounded-2xl border border-primary-100 bg-primary-50/20 focus:ring-4 focus:ring-primary-500/10 focus:border-primary-500 outline-none transition text-sm text-slate-700">
+                            <div class="flex justify-between items-center mt-1">
+                                <span class="text-[10px] text-slate-400">다가올 약속이 있으면 설정해주세요</span>
+                                <button type="button" onclick="clearAppointmentInput()" class="text-[10px] text-coral-500 font-bold hover:underline">약속 없음</button>
+                            </div>
+                        </div>
+
+                        <!-- 심기/수정 버튼 -->
+                        <button type="submit" id="submit-btn" 
+                            class="w-full py-3.5 bg-gradient-to-r from-primary-600 to-green-500 hover:from-primary-700 hover:to-green-600 text-white rounded-2xl font-bold text-sm shadow-md shadow-emerald-100 transition transform active:translate-y-0.5">
+                            <i class="fa-solid fa-tree-deciduous mr-1.5"></i>인연 추가하기
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- 2. 우측 전체 목록 섹션 -->
+            <div class="lg:col-span-8 flex flex-col space-y-4">
+                
+                <!-- 필터 및 정렬 바 -->
+                <div class="bg-white rounded-3xl p-4 border border-primary-100 shadow-sm flex flex-col sm:flex-row items-center justify-between gap-4 custom-bubble">
+                    <div class="flex items-center space-x-2 w-full sm:w-auto">
+                        <span class="text-xs font-bold text-slate-400 uppercase tracking-wider hidden sm:inline">조회 필터</span>
+                        <div class="inline-flex rounded-xl bg-primary-50/40 p-1 w-full sm:w-auto border border-primary-100/50">
+                            <button onclick="setFilter('all')" id="filter-btn-all" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-primary-700 shadow-sm border border-primary-100/30">
+                                🌲 전체 목록
+                            </button>
+                            <button onclick="setFilter('needed')" id="filter-btn-needed" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-primary-700 transition">
+                                🚨 물주기 필요
+                            </button>
+                            <button onclick="setFilter('stable')" id="filter-btn-stable" class="flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-primary-700 transition">
+                                🌱 소통 원활
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="relative w-full sm:w-64">
+                        <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-primary-400 text-xs"></i>
+                        <input type="text" id="search-input" oninput="handleSearch()" placeholder="이름이나 관계 유형으로 검색..." 
+                            class="w-full pl-9 pr-4 py-2.5 text-xs rounded-2xl border border-primary-100 bg-primary-50/10 focus:ring-4 focus:ring-primary-500/10 focus:border-primary-500 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- 실시간 인맥 카드 목록 -->
+                <div id="people-list-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- JS에 의해 동적으로 아기자기한 카드가 그려집니다 -->
+                </div>
+
+                <!-- 결과 검색 부재 시 예쁜 일러스트 안내판 -->
+                <div id="empty-state" class="hidden bg-white rounded-3xl p-12 border border-primary-100 shadow-sm flex flex-col items-center justify-center text-center custom-bubble">
+                    <div class="w-16 h-16 rounded-full bg-primary-50 flex items-center justify-center text-primary-500 mb-4 animate-float">
+                        <i class="fa-solid fa-leaf text-2xl"></i>
+                    </div>
+                    <h4 class="text-sm font-bold text-slate-700">해당 필터에 부합하는 정원이 비어있어요</h4>
+                    <p class="text-xs text-slate-400 mt-1 max-w-xs leading-relaxed">왼쪽의 새로운 인연 씨앗 입력창을 활용하여 소중한 친구와 가족을 추가해보세요!</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- AI 안부 도우미 팝업 모달 (메시지 추천 알고리즘 완벽 탑재) -->
+    <div id="ai-modal" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300">
+        <div class="bg-white rounded-3xl max-w-lg w-full mx-4 shadow-2xl transform scale-95 transition-all duration-300 overflow-hidden flex flex-col max-h-[85vh]">
+            
+            <!-- 모달 헤더 (포레스트 테마) -->
+            <div class="bg-gradient-to-r from-primary-600 to-green-500 px-6 py-4.5 text-white flex items-center justify-between">
+                <div class="flex items-center space-x-2.5">
+                    <i class="fa-solid fa-wand-magic-sparkles text-lg animate-bounce"></i>
+                    <div>
+                        <h3 class="font-bold text-sm">AI 창의컴퓨팅 - 소통 톡 어시스턴트</h3>
+                        <p class="text-[10px] text-primary-100">조건부 메시지 추천 알고리즘 탑재 v2.0</p>
+                    </div>
+                </div>
+                <button onclick="closeAIModal()" class="text-white/80 hover:text-white transition">
+                    <i class="fa-solid fa-circle-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <!-- 모달 바디 (알고리즘 추적 데이터 시각화 포함) -->
+            <div class="p-6 space-y-4 overflow-y-auto">
+                
+                <!-- 추천 인자 디버깅 디스플레이 -->
+                <div class="bg-primary-50/50 p-4 rounded-2xl border border-primary-100">
+                    <div class="flex items-center space-x-2 mb-2 pb-2 border-b border-primary-100/50">
+                        <span class="w-2.5 h-2.5 rounded-full bg-primary-500"></span>
+                        <h4 class="text-xs font-bold text-primary-800">메시지 추천 알고리즘 적용 인자</h4>
+                    </div>
+                    <div class="grid grid-cols-3 gap-3">
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-bold">1. 관계 정보</p>
+                            <p class="text-xs font-bold text-slate-800" id="ai-target-relation">친구 🧸</p>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-bold">2. 친밀도 레벨</p>
+                            <span id="ai-target-intimacy" class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-white text-primary-700 border border-primary-200">높음</span>
+                        </div>
+                        <div>
+                            <p class="text-[10px] text-slate-400 font-bold">3. 자동 분석 상황</p>
+                            <span id="ai-target-situation" class="inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-amber-100 text-amber-800">오랜만의 연락</span>
+                        </div>
+                    </div>
+                    <p class="text-[10px] text-slate-500 mt-2.5 pt-2 border-t border-primary-100/30" id="ai-target-info">
+                        대상: 홍길동 | 마지막 연락 경과일: 15일
+                    </p>
+                </div>
+
+                <!-- 톤앤매너 4종 옵션 -->
+                <div class="space-y-2">
+                    <label class="block text-xs font-bold text-primary-700">4. 대화의 톤앤매너 테마 선택</label>
+                    <div class="grid grid-cols-2 gap-2">
+                        <button onclick="selectTone('casual')" id="tone-btn-casual" class="tone-btn border-2 border-primary-500 bg-primary-50/50 text-primary-700 rounded-xl py-2 text-xs font-bold transition">
+                            😊 친근발랄 (반말)
+                        </button>
+                        <button onclick="selectTone('polite')" id="tone-btn-polite" class="tone-btn border border-slate-200 text-slate-600 rounded-xl py-2 text-xs font-bold transition hover:bg-slate-50">
+                            🤝 정중예의 (존댓말)
+                        </button>
+                        <button onclick="selectTone('humorous')" id="tone-btn-humorous" class="tone-btn border border-slate-200 text-slate-600 rounded-xl py-2 text-xs font-bold transition hover:bg-slate-50">
+                            🤪 위트유머 (위트있게)
+                        </button>
+                        <button onclick="selectTone('heartfelt')" id="tone-btn-heartfelt" class="tone-btn border border-slate-200 text-slate-600 rounded-xl py-2 text-xs font-bold transition hover:bg-slate-50">
+                            🌸 진심따뜻 (감동가득)
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 사용자 추가 컨텍스트 입력란 -->
+                <div>
+                    <label class="block text-xs font-bold text-primary-700 mb-1.5" for="ai-situation">5. 추가 적용할 해시태그/상황 기입 (선택)</label>
+                    <input type="text" id="ai-situation" placeholder="예: 취업 축하해, 날씨 쌀쌀함, 같이 저녁 먹기" 
+                        class="w-full px-4 py-2.5 rounded-xl border border-primary-100 focus:ring-4 focus:ring-primary-500/10 focus:border-primary-500 outline-none transition text-xs">
+                </div>
+
+                <!-- AI 메시지 추천 트리거 -->
+                <button onclick="generateAIMessage()" id="ai-generate-btn"
+                    class="w-full py-3 bg-gradient-to-r from-primary-600 to-green-500 hover:from-primary-700 hover:to-green-600 text-white font-bold text-xs rounded-xl shadow-md transition flex items-center justify-center space-x-2">
+                    <i class="fa-solid fa-sparkles"></i>
+                    <span>조건에 맞는 추천 메시지 추출하기</span>
+                </button>
+
+                <!-- 실시간 추천 결과창 (로딩 스켈레톤 내장) -->
+                <div class="relative min-h-[140px] border border-primary-200/50 rounded-2xl bg-primary-50/20 p-4 flex flex-col justify-between overflow-hidden">
+                    <div id="ai-skeleton" class="hidden absolute inset-0 bg-white/90 flex flex-col items-center justify-center space-y-2 z-10">
+                        <div class="w-8 h-8 border-4 border-primary-500 border-t-transparent rounded-full animate-spin"></div>
+                        <p class="text-[11px] text-primary-700 font-bold">인물 관계 및 친밀도 정합 알고리즘 가동 중...</p>
+                    </div>
+                    
+                    <div class="flex-grow">
+                        <div class="flex items-center justify-between mb-2">
+                            <span class="text-[9px] uppercase font-bold text-primary-700 bg-primary-100 px-2.5 py-0.5 rounded-full">추출된 안부 추천 톡</span>
+                            <span class="text-[10px] text-slate-400 font-semibold">Gemini 3.1 Flash / Local Matrix</span>
+                        </div>
+                        <p id="ai-output-text" class="text-xs text-slate-600 whitespace-pre-wrap leading-relaxed italic font-medium">
+                            위 조건들을 정하고 추출 버튼을 누르면 추천 알고리즘이 매끄러운 톡 원고를 완성합니다! 📝
+                        </p>
+                    </div>
+
+                    <div class="mt-4 pt-3 border-t border-primary-100/50 flex justify-end">
+                        <button id="ai-copy-btn" onclick="copyToClipboard()" disabled
+                            class="px-3.5 py-2 text-xs font-bold bg-white border border-primary-200 text-primary-700 rounded-xl hover:bg-primary-50 transition flex items-center space-x-1.5 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm">
+                            <i class="fa-regular fa-clone"></i>
+                            <span>메시지 복사하기</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 모달 하단 푸터 -->
+            <div class="bg-primary-50/30 px-6 py-4 flex justify-end space-x-2 border-t border-primary-100/50">
+                <button onclick="closeAIModal()" class="px-4 py-2 text-xs font-bold text-slate-400 hover:text-slate-600 transition">닫기</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 토스트 알림 컨테이너 -->
+    <div id="toast-container" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 max-w-sm w-full"></div>
+
+    <!-- 하단 푸터 -->
+    <footer class="bg-white border-t border-primary-100 mt-16 py-6 text-center text-xs text-primary-600/70 font-semibold">
+        <div class="max-w-7xl mx-auto px-4">
+            <p>🌿 잊지마, 우리 | AI창의컴퓨팅 기말과제 프로젝트</p>
+            <p class="text-[10px] text-slate-400 mt-1">이 프로그램은 사용자의 로컬 환경 브라우저 내 안전 저장소(localStorage)를 기반으로 작동합니다.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 현재 날짜 설정 (2026-06-12)
+        const TODAY = new Date("2026-06-12");
+        document.getElementById('header-today-str').textContent = TODAY.toISOString().split('T')[0];
+
+        // 기본 데모용 인맥 데이터 세트 (귀여운 테마를 고려한 모범 사례 구축)
+        // 약속기반알림알고리즘 시연을 위해 TODAY 대비 D-1, D-2 인자 적용
+        const DEFAULT_PEOPLE = [
+            { id: "1", name: "단짝 단비", relation: "친구", intimacy: "높음", cycle: 7, lastDate: "2026-06-08", appointmentDate: "2026-06-14", seed: "danbi" }, // D-2 (약속임박)
+            { id: "2", name: "마법 같은 엄마", relation: "가족", intimacy: "높음", cycle: 3, lastDate: "2026-06-11", appointmentDate: "", seed: "mom" },
+            { id: "3", name: "김과장님", relation: "동료/지인", intimacy: "낮음", cycle: 30, lastDate: "2026-04-10", appointmentDate: "2026-06-13", seed: "kim" }, // D-1 (약속임박, 어색한 관계)
+            { id: "4", name: "동아리 정우", relation: "친구", intimacy: "보통", cycle: 14, lastDate: "2026-05-15", appointmentDate: "", seed: "jungwoo" }  // 주기초과 (연락시급)
+        ];
+
+        let state = {
+            people: [],
+            currentFilter: 'all',
+            selectedRelationType: '친구',
+            selectedIntimacy: '높음',
+            activeAIId: null,
+            selectedTone: 'casual'
+        };
+
+        const LOCAL_STORAGE_KEY = 'dont_forget_us_green_cute_v3';
+
+        // 앱 기동 시 자동 실행구
+        window.addEventListener('load', () => {
+            initData();
+            setLastDateToToday();
+            selectIntimacy('높음');
+            selectRelationType('친구');
+            render();
+            checkAndAlertOverdue();
+        });
+
+        function initData() {
+            const rawData = localStorage.getItem(LOCAL_STORAGE_KEY);
+            if (rawData) {
+                state.people = JSON.parse(rawData);
+            } else {
+                state.people = DEFAULT_PEOPLE;
+                saveDataToStorage();
+            }
+        }
+
+        function saveDataToStorage() {
+            localStorage.setItem(LOCAL_STORAGE_KEY, JSON.stringify(state.people));
+        }
+
+        // [알고리즘] 기본 만기 주기일 대비 상태 계산식
+        function calculateStatus(person) {
+            const lastDate = new Date(person.lastDate);
+            const diffTime = TODAY - lastDate;
+            const elapsedDays = Math.floor(diffTime / (1000 * 60 * 60 * 24));
+            
+            const isOverdue = elapsedDays > person.cycle;
+            const remainDays = person.cycle - elapsedDays;
+
+            return {
+                elapsedDays,
+                isOverdue,
+                remainDays
+            };
+        }
+
+        // [알고리즘] 약속기반알림 알고리즘 산식 (1~3일 전 유무 판단)
+        function calculateAppointmentStatus(person) {
+            if (!person.appointmentDate) return { hasAppointment: false, isNear: false, diffDays: 999 };
+
+            const appDate = new Date(person.appointmentDate);
+            const timeDiff = appDate - TODAY;
+            const diffDays = Math.ceil(timeDiff / (1000 * 60 * 60 * 24));
+
+            // 약속 날짜 1~3일 전 도달 조건
+            const isNear = diffDays >= 0 && diffDays <= 3;
+
+            return {
+                hasAppointment: true,
+                isNear,
+                diffDays
+            };
+        }
+
+        function updateStats() {
+            let total = state.people.length;
+            let overdueCount = 0;
+            let nearAppointmentCount = 0;
+
+            state.people.forEach(p => {
+                const stat = calculateStatus(p);
+                if (stat.isOverdue) overdueCount++;
+
+                const appStat = calculateAppointmentStatus(p);
+                if (appStat.isNear) nearAppointmentCount++;
+            });
+
+            document.getElementById('stat-total').textContent = `${total}명`;
+            document.getElementById('stat-needed').textContent = `${overdueCount}명`;
+            document.getElementById('stat-appointments').textContent = `${nearAppointmentCount}건`;
+        }
+
+        // 다채로운 귀여운 아바타를 생성하기 위한 안전 일러스트 URL 생성기
+        function getAvatarUrl(person) {
+            // Dicebear 아바타 API의 매우 귀여운 스타일(pixel-art, adventurer-neutral) 활용
+            // 네트워크 순단 시 깨지지 않고 고유 아바타를 귀엽게 표출하도록 대비
+            const seed = encodeURIComponent(person.seed || person.name);
+            return `https://api.dicebear.com/7.x/adventurer-neutral/svg?seed=${seed}&backgroundColor=b2f0c2,d2f8d2,fbfcf1`;
+        }
+
+        // 메인 렌더링 구동
+        function render() {
+            updateStats();
+            renderAppointmentAlerts(); // 약속기반 알림 센터 동기화
+            
+            const listContainer = document.getElementById('people-list-container');
+            const emptyState = document.getElementById('empty-state');
+            const searchVal = document.getElementById('search-input').value.toLowerCase().trim();
+
+            listContainer.innerHTML = '';
+
+            let filteredList = state.people.filter(p => {
+                const status = calculateStatus(p);
+                if (state.currentFilter === 'needed' && !status.isOverdue) return false;
+                if (state.currentFilter === 'stable' && status.isOverdue) return false;
+
+                if (searchVal) {
+                    return p.name.toLowerCase().includes(searchVal) || p.relation.toLowerCase().includes(searchVal);
+                }
+                return true;
+            });
+
+            // 정렬 알고리즘: 기한이 시급하게 밀렸거나 약속이 임박한 사람순
+            filteredList.sort((a, b) => {
+                const appA = calculateAppointmentStatus(a);
+                const appB = calculateAppointmentStatus(b);
+                if (appA.isNear && !appB.isNear) return -1;
+                if (!appA.isNear && appB.isNear) return 1;
+
+                const statA = calculateStatus(a);
+                const statB = calculateStatus(b);
+                return (statB.elapsedDays / b.cycle) - (statA.elapsedDays / a.cycle);
+            });
+
+            if (filteredList.length === 0) {
+                emptyState.classList.remove('hidden');
+                return;
+            } else {
+                emptyState.classList.add('hidden');
+            }
+
+            filteredList.forEach(p => {
+                const status = calculateStatus(p);
+                const appStatus = calculateAppointmentStatus(p);
+                
+                // 관계 배지 스타일링
+                let relBadge = "bg-primary-100 text-primary-800 border-primary-200";
+                if (p.relation === '가족') relBadge = "bg-green-100 text-green-800 border-green-200";
+                else if (p.relation === '동료/지인') relBadge = "bg-amber-100 text-amber-800 border-amber-200";
+
+                // 친밀도 배지 스타일링
+                let intimacyBadge = "";
+                if (p.intimacy === '높음') {
+                    intimacyBadge = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-coral-100 text-coral-700 border border-coral-200">❤️ 가치있음</span>`;
+                } else if (p.intimacy === '보통') {
+                    intimacyBadge = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-primary-50 text-primary-700 border border-primary-200">🤝 원만함</span>`;
+                } else {
+                    intimacyBadge = `<span class="px-2 py-0.5 rounded-full text-[9px] font-bold bg-slate-100 text-slate-500 border border-slate-200">🥛 다소어색</span>`;
+                }
+
+                // 기한 배지
+                let deadlineBadge = "";
+                let cardBorder = "border-primary-100 hover:border-primary-300";
+                let progressColor = "bg-primary-500";
+                const percent = Math.min(100, Math.floor((status.elapsedDays / p.cycle) * 100));
+
+                if (status.isOverdue) {
+                    deadlineBadge = `<span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-coral-500 text-white animate-pulse">🔴 연락 경과 D+${status.elapsedDays - p.cycle}</span>`;
+                    cardBorder = "border-coral-200 hover:border-coral-300 shadow-sm shadow-coral-50";
+                    progressColor = "bg-coral-500";
+                } else {
+                    deadlineBadge = `<span class="px-2 py-0.5 rounded-md text-[9px] font-bold bg-primary-100 text-primary-700">🟢 안정권 (${p.cycle - status.elapsedDays}일 남음)</span>`;
+                }
+
+                // 약속 상태 레이아웃 반영
+                let appointmentBadge = "";
+                if (appStatus.hasAppointment) {
+                    if (appStatus.isNear) {
+                        appointmentBadge = `
+                            <div class="mt-2.5 bg-amber-50 border border-amber-200 rounded-xl p-2 text-[11px] text-amber-800 font-bold flex items-center justify-between">
+                                <span>🗓️ 약속 임박 (D-${appStatus.diffDays})</span>
+                                <span>${p.appointmentDate}</span>
+                            </div>`;
+                    } else {
+                        appointmentBadge = `
+                            <div class="mt-2.5 bg-slate-50/50 border border-slate-100 rounded-xl p-2 text-[10px] text-slate-500 flex items-center justify-between">
+                                <span>📅 약속 예정 (D-${appStatus.diffDays})</span>
+                                <span>${p.appointmentDate}</span>
+                            </div>`;
+                    }
+                }
+
+                const card = document.createElement('div');
+                card.className = `bg-white rounded-3xl p-5 border ${cardBorder} shadow-sm transition-all duration-200 flex flex-col justify-between hover-bounce custom-bubble`;
+                card.innerHTML = `
+                    <div class="space-y-3.5">
+                        <div class="flex items-start justify-between">
+                            <div class="flex items-center space-x-3">
+                                <!-- 귀여운 프로필 일러스트 아바타 -->
+                                <img src="${getAvatarUrl(p)}" onerror="this.src='https://placehold.co/40x40/b2f0c2/145c34?text=🌿'" alt="Profile" 
+                                    class="w-11 h-11 rounded-2xl border border-primary-100 bg-primary-50 p-0.5 flex-shrink-0 object-cover">
+                                <div>
+                                    <h4 class="font-bold text-slate-800 text-sm flex items-center gap-1">
+                                        ${p.name}
+                                    </h4>
+                                    <div class="flex flex-wrap gap-1 mt-1">
+                                        <span class="px-2 py-0.5 text-[9px] font-bold border rounded-full ${relBadge}">${p.relation}</span>
+                                        ${intimacyBadge}
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="flex flex-col items-end space-y-1">
+                                ${deadlineBadge}
+                                <span class="text-[9px] font-bold text-slate-400">물 주기 주기: ${p.cycle}일</span>
+                            </div>
+                        </div>
+
+                        <!-- 진행 막대 시각화 -->
+                        <div class="bg-primary-50/40 p-3 rounded-2xl border border-primary-100/50 space-y-1.5">
+                            <div class="flex justify-between text-[10px] text-slate-500 font-bold">
+                                <span>마지막 연락일: ${p.lastDate}</span>
+                                <span class="text-primary-700">${status.elapsedDays}일 전</span>
+                            </div>
+                            <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden">
+                                <div class="h-full rounded-full ${progressColor} transition-all duration-500" style="width: ${percent}%"></div>
+                            </div>
+                        </div>
+
+                        ${appointmentBadge}
+                    </div>
+
+                    <!-- 액션 버튼 -->
+                    <div class="grid grid-cols-3 gap-1.5 mt-4 pt-3.5 border-t border-primary-50">
+                        <button onclick="updateContactDate('${p.id}')" 
+                            class="py-2 text-[11px] font-bold bg-primary-100 hover:bg-primary-200 text-primary-800 rounded-xl transition flex items-center justify-center gap-1 border border-primary-200">
+                            <i class="fa-solid fa-droplet text-xs"></i>
+                            <span>물주기 완료</span>
+                        </button>
+                        <button onclick="openAIModal('${p.id}')" 
+                            class="py-2 text-[11px] font-bold bg-amber-100 hover:bg-amber-200 text-amber-800 rounded-xl transition flex items-center justify-center gap-1 border border-amber-200">
+                            <i class="fa-solid fa-wand-magic-sparkles text-xs"></i>
+                            <span>안부 추천</span>
+                        </button>
+                        <div class="flex items-center justify-end space-x-1">
+                            <button onclick="startEdit('${p.id}')" class="p-2 text-slate-400 hover:text-slate-600 hover:bg-slate-100 rounded-lg transition" title="수정">
+                                <i class="fa-solid fa-pencil text-xs"></i>
+                            </button>
+                            <button onclick="deletePerson('${p.id}')" class="p-2 text-slate-400 hover:text-coral-500 hover:bg-coral-50 rounded-lg transition" title="삭제">
+                                <i class="fa-solid fa-trash-can text-xs"></i>
+                            </button>
+                        </div>
+                    </div>
+                `;
+                listContainer.appendChild(card);
+            });
+        }
+
+        // 약속기반알림 배너 리스트 생성
+        function renderAppointmentAlerts() {
+            const alertSection = document.getElementById('appointment-alert-section');
+            const alertList = document.getElementById('appointment-alert-list');
+            alertList.innerHTML = '';
+
+            let alertCount = 0;
+
+            state.people.forEach(p => {
+                const appStatus = calculateAppointmentStatus(p);
+                if (appStatus.isNear) {
+                    alertCount++;
+                    const alertCard = document.createElement('div');
+                    alertCard.className = "bg-white p-3.5 rounded-2xl border border-amber-200 shadow-sm flex flex-col justify-between hover-bounce custom-bubble";
+                    alertCard.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between mb-1.5">
+                                <span class="text-xs font-bold text-slate-800 flex items-center gap-1">
+                                    <img src="${getAvatarUrl(p)}" onerror="this.src='https://placehold.co/20x20/bbf7d0/145c34?text=🌿'" class="w-5 h-5 rounded-md">
+                                    ${p.name} (${p.relation})
+                                </span>
+                                <span class="text-[9px] font-extrabold px-2 py-0.5 rounded bg-amber-100 text-amber-800 animate-pulse">
+                                    D-${appStatus.diffDays} 약속!
+                                </span>
+                            </div>
+                            <p class="text-[10px] text-slate-500">
+                                친밀도: <strong>${p.intimacy || '보통'}</strong> | 마지막 연락: ${p.lastDate}
+                            </p>
+                        </div>
+                        <div class="mt-3 pt-2 border-t border-slate-100 flex justify-end">
+                            <button onclick="openAIModal('${p.id}')" class="px-3 py-1.5 text-[10px] font-bold bg-amber-500 hover:bg-amber-600 text-white rounded-lg transition flex items-center space-x-1 shadow-sm">
+                                <i class="fa-solid fa-wand-magic-sparkles"></i>
+                                <span>사전 톡 메세지 추천</span>
+                            </button>
+                        </div>
+                    `;
+                    alertList.appendChild(alertCard);
+                }
+            });
+
+            if (alertCount > 0) alertSection.classList.remove('hidden');
+            else alertSection.classList.add('hidden');
+        }
+
+        // 새 인물 등록 & 수정 제출
+        function handleFormSubmit() {
+            const editId = document.getElementById('edit-id').value;
+            const name = document.getElementById('input-name').value.trim();
+            const relation = state.selectedRelationType;
+            const intimacy = state.selectedIntimacy;
+            const cycle = parseInt(document.getElementById('input-cycle').value);
+            const lastDate = document.getElementById('input-last-date').value;
+            const appointmentDate = document.getElementById('input-appointment').value;
+
+            if (!name || isNaN(cycle) || !lastDate) {
+                showToast("⚠️ 필수 정보를 입력해 주세요.", "danger");
+                return;
+            }
+
+            if (editId) {
+                const index = state.people.findIndex(p => p.id === editId);
+                if (index !== -1) {
+                    state.people[index] = {
+                        ...state.people[index],
+                        name,
+                        relation,
+                        intimacy,
+                        cycle,
+                        lastDate,
+                        appointmentDate
+                    };
+                    showToast(`✨ ${name}님의 인연 프로필을 수정해 두었어요.`, "success");
+                }
+                resetForm();
+            } else {
+                const newPerson = {
+                    id: Date.now().toString(),
+                    name,
+                    relation,
+                    intimacy,
+                    cycle,
+                    lastDate,
+                    appointmentDate,
+                    seed: Math.random().toString(36).substring(7)
+                };
+                state.people.push(newPerson);
+                showToast(`🌱 새싹 인연 ${name}님을 정원에 등록했습니다.`, "success");
+            }
+
+            saveDataToStorage();
+            render();
+            document.getElementById('relation-form').reset();
+            setLastDateToToday();
+            selectIntimacy('높음');
+            clearAppointmentInput();
+        }
+
+        function setLastDateToToday() {
+            document.getElementById('input-last-date').value = TODAY.toISOString().split('T')[0];
+        }
+
+        function clearAppointmentInput() {
+            document.getElementById('input-appointment').value = "";
+        }
+
+        // 관계 및 친밀도 버튼 스위칭 토글
+        function selectRelationType(type) {
+            state.selectedRelationType = type;
+            const friendLabel = document.getElementById('label-rel-friend');
+            const familyLabel = document.getElementById('label-rel-family');
+            const workLabel = document.getElementById('label-rel-work');
+
+            [friendLabel, familyLabel, workLabel].forEach(l => {
+                l.className = "cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition text-slate-600";
+            });
+
+            const activeClass = "cursor-pointer border-2 border-primary-500 bg-primary-100/50 rounded-2xl py-2 flex flex-col items-center justify-center text-primary-800 font-bold shadow-sm";
+            if (type === '친구') friendLabel.className = activeClass;
+            else if (type === '가족') familyLabel.className = activeClass;
+            else if (type === '동료/지인') workLabel.className = activeClass;
+        }
+
+        function selectIntimacy(level) {
+            state.selectedIntimacy = level;
+            const highLabel = document.getElementById('label-intimacy-high');
+            const mediumLabel = document.getElementById('label-intimacy-medium');
+            const lowLabel = document.getElementById('label-intimacy-low');
+
+            [highLabel, mediumLabel, lowLabel].forEach(l => {
+                l.className = "cursor-pointer border border-primary-100 rounded-2xl py-2 flex flex-col items-center justify-center hover:bg-primary-50/50 transition text-slate-600";
+            });
+
+            const activeClass = "cursor-pointer border-2 border-primary-500 bg-primary-100/50 rounded-2xl py-2 flex flex-col items-center justify-center text-primary-800 font-bold shadow-sm";
+            if (level === '높음') highLabel.className = activeClass;
+            else if (level === '보통') mediumLabel.className = activeClass;
+            else if (level === '낮음') lowLabel.className = activeClass;
+        }
+
+        // 물주기 완료 업데이트
+        function updateContactDate(id) {
+            const index = state.people.findIndex(p => p.id === id);
+            if (index !== -1) {
+                const todayStr = TODAY.toISOString().split('T')[0];
+                state.people[index].lastDate = todayStr;
+                showToast(`💧 ${state.people[index].name}님에게 따뜻한 물을 전했습니다! (연락 업데이트)`, "success");
+                saveDataToStorage();
+                render();
+            }
+        }
+
+        // 수정 시작
+        function startEdit(id) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+
+            document.getElementById('form-title').innerHTML = `<i class="fa-solid fa-pencil text-amber-500 mr-2"></i>인연 데이터 가꾸기`;
+            document.getElementById('submit-btn').innerHTML = `<i class="fa-solid fa-check mr-1.5"></i>프로필 수정 완료`;
+            document.getElementById('submit-btn').className = "w-full py-3.5 bg-gradient-to-r from-amber-500 to-orange-400 hover:from-amber-600 hover:to-orange-500 text-white rounded-2xl font-bold text-sm shadow-md transition transform active:translate-y-0.5";
+            document.getElementById('cancel-edit-btn').classList.remove('hidden');
+
+            document.getElementById('edit-id').value = person.id;
+            document.getElementById('input-name').value = person.name;
+            document.getElementById('input-cycle').value = person.cycle;
+            document.getElementById('input-last-date').value = person.lastDate;
+            document.getElementById('input-appointment').value = person.appointmentDate || "";
+
+            selectRelationType(person.relation);
+            selectIntimacy(person.intimacy || '보통');
+            
+            window.scrollTo({top: 150, behavior: 'smooth'});
+        }
+
+        function resetForm() {
+            document.getElementById('form-title').innerHTML = `<i class="fa-solid fa-seedling text-primary-500 mr-2 text-lg"></i>새로운 인연 씨앗 심기`;
+            document.getElementById('submit-btn').innerHTML = `<i class="fa-solid fa-tree-deciduous mr-1.5"></i>인연 추가하기`;
+            document.getElementById('submit-btn').className = "w-full py-3.5 bg-gradient-to-r from-primary-600 to-green-500 hover:from-primary-700 hover:to-green-600 text-white rounded-2xl font-bold text-sm shadow-md shadow-emerald-100 transition transform active:translate-y-0.5";
+            document.getElementById('cancel-edit-btn').classList.add('hidden');
+
+            document.getElementById('edit-id').value = '';
+            document.getElementById('relation-form').reset();
+            setLastDateToToday();
+            clearAppointmentInput();
+            selectRelationType('친구');
+            selectIntimacy('높음');
+        }
+        document.getElementById('cancel-edit-btn').addEventListener('click', resetForm);
+
+        function deletePerson(id) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+
+            // 브라우저 기본 confirm 대안으로 토스트 전방 배치 확인
+            if (window.confirm(`정말로 ${person.name}님과의 관계 일지를 삭제하시겠습니까?`)) {
+                state.people = state.people.filter(p => p.id !== id);
+                showToast(`🗑️ ${person.name}님의 일지가 가든에서 지워졌습니다.`, "danger");
+                saveDataToStorage();
+                render();
+            }
+        }
+
+        function setFilter(filterType) {
+            state.currentFilter = filterType;
+            const btnAll = document.getElementById('filter-btn-all');
+            const btnNeeded = document.getElementById('filter-btn-needed');
+            const btnStable = document.getElementById('filter-btn-stable');
+
+            const inactive = "flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold text-slate-500 hover:text-primary-700 transition";
+            const active = "flex-1 sm:flex-initial px-4 py-1.5 rounded-lg text-xs font-bold transition bg-white text-primary-700 shadow-sm border border-primary-100/30";
+
+            btnAll.className = inactive;
+            btnNeeded.className = inactive;
+            btnStable.className = inactive;
+
+            if (filterType === 'all') btnAll.className = active;
+            else if (filterType === 'needed') btnNeeded.className = active;
+            else if (filterType === 'stable') btnStable.className = active;
+
+            render();
+        }
+
+        function handleSearch() {
+            render();
+        }
+
+        // [알고리즘] 메시지추천알고리즘 팝업 연산
+        function openAIModal(id) {
+            const person = state.people.find(p => p.id === id);
+            if (!person) return;
+
+            state.activeAIId = id;
+            
+            const status = calculateStatus(person);
+            const appStatus = calculateAppointmentStatus(person);
+            
+            // 상황 판정 알고리즘
+            let currentSituation = "일상 안부 나누기 🍀";
+            if (appStatus.isNear) {
+                currentSituation = "약속 조율 및 사전 인사 🗓️";
+            } else if (status.isOverdue) {
+                currentSituation = "오랜만의 노크 안부 🕰️";
+            } else if (appStatus.hasAppointment) {
+                currentSituation = "예정된 만남 리마인드 💌";
+            }
+
+            document.getElementById('ai-target-relation').textContent = `${person.relation} ${pIntimacyEmoji(person.relation)}`;
+            document.getElementById('ai-target-intimacy').textContent = `친밀도: ${person.intimacy || '보통'}`;
+            
+            const intimacyEl = document.getElementById('ai-target-intimacy');
+            if (person.intimacy === '높음') {
+                intimacyEl.className = "inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-coral-500 text-white border border-coral-400";
+            } else if (person.intimacy === '보통') {
+                intimacyEl.className = "inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary-100 text-primary-800 border border-primary-200";
+            } else {
+                intimacyEl.className = "inline-block mt-0.5 px-2 py-0.5 rounded-md text-[10px] font-bold bg-slate-100 text-slate-600 border border-slate-200";
+            }
+
+            document.getElementById('ai-target-situation').textContent = currentSituation;
+            document.getElementById('ai-target-info').innerHTML = `<strong>대상:</strong> ${person.name} | <strong>최근 연락일:</strong> ${person.lastDate} (${status.elapsedDays}일 지남)`;
+            
+            selectTone('casual');
+            document.getElementById('ai-situation').value = '';
+            document.getElementById('ai-output-text').innerHTML = `추천 알고리즘으로 ${person.name}님에게 딱 맞춘 문장을 구성해 보세요. ✨`;
+            
+            document.getElementById('ai-copy-btn').disabled = true;
+
+            const modal = document.getElementById('ai-modal');
+            modal.classList.remove('pointer-events-none');
+            modal.classList.remove('opacity-0');
+            modal.querySelector('.transform').classList.remove('scale-95');
+        }
+
+        function pIntimacyEmoji(relation) {
+            if (relation === '가족') return "🏡";
+            if (relation === '동료/지인') return "💼";
+            return "🧸";
+        }
+
+        function closeAIModal() {
+            const modal = document.getElementById('ai-modal');
+            modal.classList.add('pointer-events-none');
+            modal.classList.add('opacity-0');
+            modal.querySelector('.transform').classList.add('scale-95');
+            state.activeAIId = null;
+        }
+
+        function selectTone(tone) {
+            state.selectedTone = tone;
+            const btns = document.querySelectorAll('.tone-btn');
+            btns.forEach(b => {
+                b.className = "tone-btn border border-slate-200 text-slate-600 rounded-xl py-2 text-xs font-bold transition hover:bg-slate-50";
+            });
+
+            const activeBtn = document.getElementById(`tone-btn-${tone}`);
+            if (activeBtn) {
+                activeBtn.className = "tone-btn border-2 border-primary-500 bg-primary-50/50 text-primary-700 rounded-xl py-2 text-xs font-bold transition shadow-sm";
+            }
+        }
+
+        // [알고리즘] AI 추천 혹은 로컬 메시지 템플릿 실시간 연산
+        async function generateAIMessage() {
+            const person = state.people.find(p => p.id === state.activeAIId);
+            if (!person) return;
+
+            const skeleton = document.getElementById('ai-skeleton');
+            skeleton.classList.remove('hidden');
+
+            const tone = state.selectedTone;
+            const extraSituation = document.getElementById('ai-situation').value.trim();
+
+            const status = calculateStatus(person);
+            const appStatus = calculateAppointmentStatus(person);
+            
+            let situationContext = "일상적인 소식 나누기";
+            if (appStatus.isNear) {
+                situationContext = "약속 일정이 가까워진 상태에서 조율 및 다정하게 확인하기";
+            } else if (status.isOverdue) {
+                situationContext = "연락 기간이 제법 지나서 오랜만에 근황을 묻고 안부 확인하기";
+            }
+
+            const toneMap = {
+                casual: "말랑말랑 귀여운 이모지들을 곁들인 다정발랄한 캐주얼 반말체",
+                polite: "어색함을 걷어내고 마음을 차분히 전하는 따뜻하고 정중한 존댓말체",
+                humorous: "기분 좋은 웃음을 전하는 센스 넘치는 귀여운 농담조의 어투",
+                heartfelt: "진정성 가득한 응원과 깊은 진심을 듬뿍 담은 따뜻한 감성체"
+            };
+
+            const systemPrompt = `당신은 귀엽고 세련된 안부를 제안하는 '인맥 정원사' 비서입니다. 사용자 정보(이름, 관계, 친밀도, 당면한 상황, 원하는 대화 톤)를 융합하여 센스 넘치고 군더더기 없는 안부 메세지 초안을 1개 추천하세요.`;
+            const userQuery = `[관계 특성 매핑 인자]
+- 상대방 이름: ${person.name}
+- 우리 관계: ${person.relation}
+- 현재 친밀도: ${person.intimacy || '보통'}
+- 당면 상황: ${situationContext}
+- 요구 톤앤매너: ${toneMap[tone]}
+- 사용자가 기재한 세부 태그: ${extraSituation || '없음'}
+
+위 조건들을 바탕으로 카카오톡이나 문자 메시지로 그대로 발송하기 적합한 자연스럽고 완성도 높은 한 통의 메시지를 적어주세요.`;
+
+            // 가상 AI 생성 처리 및 로컬 템플릿 백업 설계 완벽 가동
+            const apiKey = ""; // API키 부재 시 로컬 룰베이스 즉시 가동
+            const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+
+            let isSuccessful = false;
+            let resultText = "";
+
+            if (apiKey) {
+                try {
+                    const response = await fetch(apiUrl, {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            contents: [{ parts: [{ text: userQuery }] }],
+                            systemInstruction: { parts: [{ text: systemPrompt }] }
+                        })
+                    });
+                    if (response.ok) {
+                        const data = await response.json();
+                        resultText = data.candidates?.[0]?.content?.parts?.[0]?.text || "";
+                        if (resultText) isSuccessful = true;
+                    }
+                } catch (e) {
+                    isSuccessful = false;
+                }
+            }
+
+            setTimeout(() => {
+                skeleton.classList.add('hidden');
+                if (isSuccessful && resultText) {
+                    resultText = resultText.trim().replace(/^["']|["']$/g, '');
+                    document.getElementById('ai-output-text').textContent = resultText;
+                    document.getElementById('ai-copy-btn').disabled = false;
+                    showToast("🎯 AI가 마법 같은 문장을 정합해 냈습니다!", "success");
+                } else {
+                    // API 미구동 혹은 오프라인 시 로컬 조건부 템플릿 정합 알고리즘 즉시 발효
+                    const fallback = generateLocalBackupMessage(person.name, person.relation, person.intimacy || '보통', situationContext, tone, extraSituation);
+                    document.getElementById('ai-output-text').textContent = fallback;
+                    document.getElementById('ai-copy-btn').disabled = false;
+                    showToast("🌿 초정밀 로컬 템플릿 매칭이 완료되었습니다.", "success");
+                }
+            }, 600);
+        }
+
+        // [알고리즘] 메시지추천알고리즘 4단계: 관계 x 친밀도 x 상황 x 톤앤매너 템플릿 매트릭스
+        function generateLocalBackupMessage(name, relation, intimacy, situation, tone, extra) {
+            let detail = extra ? ` (${extra} 내용 참고해서)` : "";
+            
+            if (situation.includes("약속")) {
+                if (intimacy === '높음') {
+                    if (tone === 'casual') return `야호 ${name}! 🌿 우리 조만간 약속날인 거 까먹지 않았지? 완전 기다리는 중!${detail} 맛난 거 먹으러 가자! 🥳`;
+                    if (tone === 'humorous') return `딩동-🛎️ ${name}님 실물 영접 D-Day 임박 알림입니다. 혹시 메뉴 변경이나 장소 의견 있으면 언제든 환영! 늦으면 선배가 아메리카노 쏘기!☕`;
+                    return `${name}, 조만간 만나기로 한 날이 다가오니 기분이 넘 좋다. 요새 무리하진 않았는지 걱정되네. 건강히 잘 지내다가 즐거운 마음으로 얼굴 보자! 💕`;
+                } else {
+                    if (tone === 'polite') return `안녕하세요, ${name}님. 이번 주에 정해둔 저희 약속 건으로 가볍게 인사 전합니다. 😊 당일 혹시 변동사항은 없으신지 편한 시간에 가볍게 귀뜀해 주시면 감사하겠습니다.`;
+                    return `${name}님, 다가오는 저희 약속 장소랑 시간 가볍게 조율해 보면 어떨까요? 편하신 시간에 답장 남겨주세요!🌱`;
+                }
+            }
+
+            if (situation.includes("오랜만")) {
+                if (intimacy === '높음') {
+                    if (tone === 'casual') return `${name}! 우리 최근에 바빠서 대화가 뜸했다 😭 요즘은 마음 편히 잘 지내고 있어? 시간 나면 얼른 수다 한 판 때리자!! 늘 응원하고 있어!🍀`;
+                    if (tone === 'humorous') return `생존 신고 부탁합니다 ${name}님! 😂 요새 어떻게 지내나 궁금해서 노크해봐. 바쁜 일 대강 정리되면 맛난 거 먹고 힐링하자!`;
+                    return `${name}아, 살다보니 우리 연락을 한참 못 나누고 지냈네. 늘 마음 한구석에서 응원하고 있는 거 알지? 힘든 일은 없는지 걱정되기도 한다. 생각나서 톡 남겨봐.`;
+                } else {
+                    if (tone === 'polite') return `안녕하세요, ${name}님. 오랫동안 안부 인사를 전하지 못해 송구한 마음에 메시지 남겨봅니다. 환절기인데 건승하고 계신지요? 늘 건강하시기를 응원합니다. 🌿`;
+                    return `${name}님, 오랜만에 인사드립니다! 😊 그간 하시는 일들은 다 순조롭게 잘 진행되고 있으신지 궁금합니다. 평안한 한 주 보내세요.`;
+                }
+            }
+
+            // 기본 안부
+            if (intimacy === '높음') {
+                return `${name}! 오늘 문득 길 가다 예쁜 풀밭을 보고 네 생각나서 톡 남겨 🌿 기분 좋은 하루 보내고 밥 잘 챙겨 먹어!`;
+            }
+            return `안녕하세요 ${name}님, 평안한 하루 되시길 바라며 늘 멀리서도 따뜻한 행복이 가득하시길 소망합니다. 😊`;
+        }
+
+        // 복사 기능
+        function copyToClipboard() {
+            const text = document.getElementById('ai-output-text').textContent;
+            const textarea = document.createElement('textarea');
+            textarea.value = text;
+            textarea.style.position = 'fixed';
+            document.body.appendChild(textarea);
+            textarea.select();
+            
+            try {
+                document.execCommand('copy');
+                showToast("📋 안부 메시지가 무사히 복사되었습니다! 카톡으로 전송해 보세요.", "success");
+            } catch (err) {
+                showToast("복사 실패. 수동 복사를 부탁드립니다.", "danger");
+            }
+            document.body.removeChild(textarea);
+        }
+
+        // 아기자기한 감성의 커스텀 토스트 발생 장치
+        function showToast(message, type = "success") {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            toast.className = `p-4 rounded-2xl border-2 shadow-lg flex items-start space-x-3 transition-all duration-300 transform translate-y-2 opacity-0 max-w-sm w-full custom-bubble`;
+            
+            let bgClass = "bg-white border-primary-200 text-slate-800";
+            let icon = `<i class="fa-solid fa-circle-info text-primary-500 mt-0.5"></i>`;
+
+            if (type === 'success') {
+                bgClass = "bg-primary-50 border-primary-200 text-slate-800";
+                icon = `<i class="fa-solid fa-seedling text-primary-600 mt-0.5 animate-bounce"></i>`;
+            } else if (type === 'danger') {
+                bgClass = "bg-coral-50 border-coral-200 text-slate-800";
+                icon = `<i class="fa-solid fa-heart-crack text-coral-500 mt-0.5"></i>`;
+            } else if (type === 'warning') {
+                bgClass = "bg-accent-50 border-amber-200 text-slate-800";
+                icon = `<i class="fa-solid fa-bell text-amber-500 mt-0.5 animate-pulse"></i>`;
+            }
+
+            toast.className += ` ${bgClass}`;
+            toast.innerHTML = `
+                <div class="flex-shrink-0 text-base">${icon}</div>
+                <div class="flex-grow">
+                    <p class="text-xs font-bold leading-relaxed">${message}</p>
+                </div>
+                <button class="text-slate-400 hover:text-slate-600 self-start text-xs font-bold" onclick="this.parentElement.remove()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            `;
+
+            container.appendChild(toast);
+            setTimeout(() => { toast.classList.remove('translate-y-2', 'opacity-0'); }, 10);
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-[-10px]');
+                setTimeout(() => { toast.remove(); }, 300);
+            }, 5500);
+        }
+
+        // 앱 기동 시 약속/물주기 필요 경보 종합 체크
+        function checkAndAlertOverdue() {
+            let overdueList = [];
+            let nearList = [];
+
+            state.people.forEach(p => {
+                const status = calculateStatus(p);
+                const appStatus = calculateAppointmentStatus(p);
+
+                if (status.isOverdue) overdueList.push(p.name);
+                if (appStatus.isNear) nearList.push(`${p.name}(D-${appStatus.diffDays})`);
+            });
+
+            if (nearList.length > 0) {
+                setTimeout(() => {
+                    showToast(`⏰ [약속 확인] 조만간 예정된 약속이 있어요: <strong>${nearList.join(', ')}</strong>. 미리 소통을 시작해 보세요!`, "warning");
+                }, 800);
+            }
+
+            if (overdueList.length > 0) {
+                setTimeout(() => {
+                    showToast(`🚨 [알림] 관계가 시들고 있는 인맥이 발견되었습니다! 물이 시급함: <strong>${overdueList.join(', ')}</strong>`, "danger");
+                }, 2000);
+            }
+        }
+    </script>
+</body>
+</html>
